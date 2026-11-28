@@ -20,10 +20,11 @@ def impute_nan_with_mean(X):
     """
     # TODO: Replace every NaN with that column's nan-aware mean...
     X = np.asarray(X, dtype = float).copy()
-    nan_list = np.argwhere(np.isnan(X))
+    nan_arr = np.argwhere(np.isnan(X))
     
-    for row, col in nan_list:
+    for row, col in nan_arr:
         X[row, col] = np.nanmean(X[:, col])
+    
     all_nan_list= np.isnan(X).all(axis=0)
     col_indics = np.flatnonzero(all_nan_list)
     X[:, col_indics] = 0.0
