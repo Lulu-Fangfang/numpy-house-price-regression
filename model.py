@@ -105,7 +105,6 @@ def make_shuffled_indices(n_samples, seed):
     # TODO: Create a reproducibly shuffled permutation of row indices.
     rng = np.random.default_rng(seed)
     idx = rng.permutation(n_samples)
-
     return idx
 
 # Step 11 - partition_indices (not yet solved)
