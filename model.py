@@ -62,7 +62,8 @@ def make_ratio_feature(numerator, denominator, eps=1e-8):
 def append_column(X, col):
     # TODO: Horizontally append one 1-D feature column onto a design matrix.
     X = np.asarray(X, dtype = float).copy()
-    col = col.reshape(-1, 1)
+    
+    col = np.asarray(col,dtype = float).reshape(-1, 1)
     X = np.column_stack((X,col))
     return X
 
@@ -195,8 +196,15 @@ def prepare_cleaned_features(X, iqr_k=1.5):
     X = clip_columns(X, lower, upper)
     return X
 
-# Step 20 - assemble_feature_matrix (not yet solved)
-# TODO: implement
+# Step 20 - assemble_feature_matrix
+def assemble_feature_matrix(X_num, ratio_num_idx, ratio_den_idx, cat_labels=None):
+    # TODO: build an extended feature matrix by appending a derived ratio...
+    ratio = make_ratio_feature(ratio_num_idx, ratio_den_idx)
+    X = append_column(X_num, ratio)
+    if cat_labels != None:
+        cat_labels = one_hot_encode(cat_labels)
+        return append_column(X, cat_labels)
+    return X
 
 # Step 21 - make_train_val_test (not yet solved)
 # TODO: implement
