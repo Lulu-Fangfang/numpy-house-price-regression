@@ -63,7 +63,7 @@ def append_column(X, col):
     # TODO: Horizontally append one 1-D feature column onto a design matrix.
     X = np.asarray(X, dtype = float).copy()
     
-    col = np.asarray(col,dtype = float).reshape(-1, 1)
+    col = np.asarray(col,dtype = float).copy().reshape(-1, 1)
     X = np.column_stack((X,col))
     return X
 
